@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native (iOS / Android)
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.ipa
+*.apk
+*.aab
+
+# Android
+android/.gradle/
+android/local.properties
+android/captures/
+android/build/
+android/app/build/
+android/.cxx/
+android/keystores/
+*.keystore
+
+# iOS
+ios/build/
+ios/Pods/
+ios/DerivedData/
+ios/*.xcworkspace
+ios/*.xcodeproj/xcuserdata/
+ios/*.xcodeproj/project.xcworkspace/xcshareddata/IDEPreferences.plist
+*.xcuserstate
+
+# Metro / Bundler / Testing
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+coverage/
+*.tsbuildinfo
+
+# Env & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local DB / Drizzle artifacts (adjust if you commit migrations)
+#*.db
+#*.db-journal
+#*.sqlite
+#*.sqlite-journal

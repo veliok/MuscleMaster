@@ -1,0 +1,83 @@
+// Merge these keys into ~/.config/zed/settings.json (command: "zed: open settings file").
+// Zed ignores agent settings in a project's .zed folder, so they live here,
+// inside a settings profile that only applies while you have it switched on.
+// Switch with the command "settings profile selector: toggle".
+{
+  "language_models": {
+    "open_router": {
+      "available_models": [
+        { "name": "z-ai/glm-5.3:free", "display_name": "GLM 5.3 (free)", "max_tokens": 1000000, "supports_tools": true },
+        { "name": "prime-intellect/intellect-4:free", "display_name": "Intellect 4 (free)", "max_tokens": 1000000, "supports_tools": true },
+        { "name": "recursive/flint-v1.1:free", "display_name": "Flint 1.1 (free)", "max_tokens": 262000, "supports_tools": true }
+      ]
+    }
+  },
+  "profiles": {
+    "Gym agent": {
+      "settings": {
+        "agent": {
+          "default_model": { "provider": "openrouter", "model": "z-ai/glm-5.3:free" },
+          // The reviewer subagent uses a different model from the author.
+          "subagent_model": { "provider": "openrouter", "model": "prime-intellect/intellect-4:free" },
+          "default_profile": "gym-builder",
+          "profiles": {
+            "gym-builder": {
+              "name": "Gym Builder",
+              "tools": {
+                "read_file": true, "grep": true, "find_path": true, "list_directory": true,
+                "diagnostics": true, "fetch": true, "skill": true, "spawn_agent": true,
+                "edit_file": true, "write_file": true, "create_directory": true,
+                "copy_path": true, "move_path": true, "delete_path": true, "terminal": true
+              },
+              "enable_all_context_servers": false
+            },
+            "gym-planner": {
+              "name": "Gym Planner (read only)",
+              "tools": {
+                "read_file": true, "grep": true, "find_path": true, "list_directory": true,
+                "fetch": true, "skill": true, "edit_file": false, "write_file": false, "terminal": false
+              },
+              "enable_all_context_servers": false
+            }
+          },
+          "sandbox_permissions": {
+            "network_hosts": [
+              "github.com", "api.github.com", "*.githubusercontent.com",
+              "registry.npmjs.org", "docs.expo.dev", "api.expo.dev", "orm.drizzle.team"
+            ],
+            // Package caches. Replace YOUR_USER with your Linux user name.
+            "write_paths": ["/home/YOUR_USER/.npm", "/home/YOUR_USER/.expo"],
+            "allow_all_hosts": false,
+            "allow_unsandboxed": false
+          },
+          "tool_permissions": {
+            "default": "allow",
+            "tools": {
+              "terminal": {
+                "always_deny": [
+                  { "pattern": "\\bsudo\\b" },
+                  { "pattern": "gh\\s+pr\\s+(merge|review)" },
+                  { "pattern": "gh\\s+(api|auth|secret|repo|ruleset)\\b" },
+                  { "pattern": "infra-approved" },
+                  { "pattern": "git\\s+push\\b.*(--force|\\s-f\\b|\\bmain\\b)" },
+                  { "pattern": "git\\s+(reset\\s+--hard|clean\\s+-|filter-branch)" },
+                  { "pattern": "--no-verify" },
+                  { "pattern": "(curl|wget)\\b.*\\|\\s*(ba|z)?sh" },
+                  { "pattern": "\\b(npm\\s+publish|eas\\s+(build|submit|update))\\b" }
+                ]
+              },
+              "edit_file": {
+                "always_deny": [{ "pattern": "(^|/)\\.env" }],
+                "always_confirm": [{ "pattern": "(^|/)(\\.github|\\.agents|scripts)/|AGENTS\\.md$" }]
+              },
+              "write_file": {
+                "always_deny": [{ "pattern": "(^|/)\\.env" }],
+                "always_confirm": [{ "pattern": "(^|/)(\\.github|\\.agents|scripts)/|AGENTS\\.md$" }]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
