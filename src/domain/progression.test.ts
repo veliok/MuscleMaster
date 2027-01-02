@@ -43,6 +43,15 @@ describe('rule 2: all target sets reached rep_max at the top weight', () => {
     });
   });
 
+  it('does not apply when a top-weight set missed rep_max even with enough sets', () => {
+    const history = [session([50000, 12], [50000, 12], [50000, 12], [50000, 6])];
+    // falls through to rule 3: weakest top-weight set 6 + 1 = 7
+    expect(suggestNext(target, history)).toEqual({
+      weight_g: 50000,
+      target_reps: 7,
+    });
+  });
+
   it('does not apply with fewer top-weight sets than the target', () => {
     const history = [session([50000, 12], [50000, 12])];
     // falls through to rule 3: weakest 12 + 1 capped at rep_max

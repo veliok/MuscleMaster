@@ -18,6 +18,11 @@ describe('estimate1RM', () => {
     expect(estimate1RM(60000, 12)).toBeCloseTo(84000, 5);
   });
 
+  it('returns the unrounded Epley value for non-integer results', () => {
+    // 50000 * (1 + 5/30) = 350000 / 6
+    expect(estimate1RM(50000, 5)).toBeCloseTo(350000 / 6, 5);
+  });
+
   it('treats 12 reps as the upper boundary', () => {
     expect(estimate1RM(100000, 12)).toBeCloseTo(140000, 5);
     expect(estimate1RM(100000, 13)).toBeNull();
