@@ -1,7 +1,7 @@
 # Architecture
 
 ## Stack
-- Expo (latest stable SDK at bootstrap), React Native, TypeScript `strict`
+- Expo SDK 58, React Native, TypeScript `strict`
 - Expo Router
 - `expo-sqlite` + Drizzle ORM with generated migrations
 - Jest (`jest-expo`) + React Native Testing Library
